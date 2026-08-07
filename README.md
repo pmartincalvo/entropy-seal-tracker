@@ -1,6 +1,5 @@
 # Entropy Seal Tracker
 
-
 ## How to set up dev env
 
 ```
@@ -23,3 +22,10 @@ Set `GO_INSTALL_DIR` to a path you own if you would rather not give it sudo:
 GO_INSTALL_DIR="$HOME/.local" ./scripts/prepare-env.sh
 ```
 
+## Building
+
+Run `just build`. Results will be in `bin/`.
+
+## Testing
+
+Run `just test`.
