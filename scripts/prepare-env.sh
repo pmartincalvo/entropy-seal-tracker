@@ -235,7 +235,6 @@ main() {
 	fi
 	if [[ ${SKIP_BATS:-0} != 1 ]]; then
 		info "bats $("$BATS_DIR/bin/bats" --version | awk '{print $2}')"
-		info "run the black-box tests with: ./third_party/bats/bin/bats test/"
 	fi
 }
 
