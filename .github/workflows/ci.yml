@@ -27,5 +27,8 @@ jobs:
           echo "/usr/local/go/bin" >> "$GITHUB_PATH"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+      - name: Check dependencies
+        run: just check-deps
+
       - name: Run tests
         run: just test
