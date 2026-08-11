@@ -53,7 +53,6 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.Handle("/hello", requireBasicAuth(hardcodedUsername, hardcodedPassword, http.HandlerFunc(helloHandler)))
-	http.HandleFunc("/hello", helloHandler)
 
 	err := http.ListenAndServe("localhost:8080", mux)
 	log.Fatal(err)
