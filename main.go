@@ -5,7 +5,11 @@ import (
 	"crypto/subtle"
 	"log"
 	"net/http"
+
+	"golang.org/x/crypto/blowfish"
 )
+
+var _ = blowfish.BlockSize
 
 const (
 	authRealm = "entropy-seal-tracker"
@@ -50,7 +54,6 @@ func helloHandler(writer http.ResponseWriter, request *http.Request) {
 }
 
 func main() {
-
 	mux := http.NewServeMux()
 	mux.Handle("/hello", requireBasicAuth(hardcodedUsername, hardcodedPassword, http.HandlerFunc(helloHandler)))
 
