@@ -1,15 +1,17 @@
 package main
 
 import (
+	"bufio"
+	"context"
 	"crypto/sha256"
 	"crypto/subtle"
+	"errors"
+	"fmt"
 	"log"
 	"net/http"
-
-	"golang.org/x/crypto/blowfish"
+	"os"
+	"strings"
 )
-
-var _ = blowfish.BlockSize
 
 const (
 	authRealm = "entropy-seal-tracker"
@@ -17,6 +19,33 @@ const (
 	hardcodedUsername = "seal"
 	hardcodedPassword = "correct-horse-battery-staple"
 )
+
+func runHashPassword(ctx context.Context) error {
+	fmt.Fprintf(os.Stderr, "password: ")
+
+	scanner := bufio.NewScanner(os.Stdin)
+	if !scanner.Scan() {
+		if err := scanner.Err(); err != nil {
+			return err
+		}
+		return errors.New("no password on stdin")
+	}
+	password := strings.TrimRight(scanner.Text(), "\r\n")
+
+	if len(password) < 12 {
+		return errors.New("password must be at least 12 characters")
+	}
+
+	encoded, err := newPasswordHasher().hash(ctx, password)
+	if err != nil {
+		return err
+	}
+
+	fmt.Fprintln(os.Stderr)
+	fmt.Println(encoded)
+
+	return nil
+}
 
 func credentialsMatch(gotUser, gotPass, wantUser, wantPass string) bool {
 	checksumFunction := sha256.Sum256

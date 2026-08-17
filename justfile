@@ -12,6 +12,11 @@ build:
 check-deps:
     go mod tidy -diff
 
+test-unit:
+    go test ./...
+
 # run the black-box tests against the compiled binary
-test: build
+test-e2e: build
     {{bats}} test/
+
+test: test-unit test-e2e
