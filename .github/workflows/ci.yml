@@ -30,5 +30,8 @@ jobs:
       - name: Check dependencies
         run: just check-deps
 
-      - name: Run tests
-        run: just test
+      - name: Run unit tests
+        run: just test-unit
+
+      - name: Run e2e tests
+        run: just test-e2e
